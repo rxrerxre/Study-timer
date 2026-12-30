@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Timer</title>
+
+  
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  
+  <main class="timer-container">
+
+    
+    <div class="modes">
+      <button class="mode-btn active" data-minutes="25">Study</button>
+      <button class="mode-btn" data-minutes="5">Break</button>
+    </div>
+
+    
+    <div class="time-display" id="timer-display">25:00</div>
+
+    
+    <div class="controls">
+      <button id="start-btn">Start</button>
+      <button id="pause-btn">Pause</button>
+      <button id="reset-btn">Reset</button>
+    </div>
+
+    
+    
+     <p id="session-count">Sessions completed: 0</p> 
+
+     <input type="number" id="custom-time" placeholder="Custom time (minutes)" min="1" />
+     <button id="set-custom-time">Set Custom Time</button>
+
+  </main>
+
+  
+  <script src="script.js"></script>
+</body>
+</html>
