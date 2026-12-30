@@ -1,4 +1,4 @@
-// 1. GRAB HTML ELEMENTS
+
 const timerDisplay = document.getElementById('timer-display');
 const startBtn = document.getElementById('start-btn');
 const pauseBtn = document.getElementById('pause-btn');
@@ -7,12 +7,11 @@ const modeButtons = document.querySelectorAll('.mode-btn');
 const customTimeInput = document.getElementById('custom-time');
 const setCustomTimeBtn = document.getElementById('set-custom-time');
 
-// 2. TIMER STATE VARIABLES
 let selectedMinutes = 20; 
 let timeLeft = selectedMinutes * 60; 
 let timerInterval = null; 
 
-// 3. UPDATE THE SCREEN DISPLAY
+
 function updateDisplay() {
   const minutes = Math.floor(timeLeft / 60);
   const seconds = timeLeft % 60;
@@ -23,11 +22,10 @@ function updateDisplay() {
   document.title = `${formattedTime} - Study Timer`;
 }
 
-// 4. CORE TIMER CONTROLS
 function startTimer() {
   if (timerInterval !== null) return;
 
-  // <--- ADDED: Ask for notification permission on click
+  
   if ('Notification' in window && Notification.permission === 'default') {
     Notification.requestPermission();
   }
@@ -38,7 +36,7 @@ function startTimer() {
       updateDisplay();
     } else {
       pauseTimer();
-      triggerNotification(); // <--- ADDED: Replaced alert() with notification
+      triggerNotification(); 
     }
   }, 1000);
 }
@@ -54,7 +52,7 @@ function resetTimer() {
   updateDisplay();
 }
 
-// <--- ADDED: Notification helper function
+
 function triggerNotification() {
   if ('Notification' in window && Notification.permission === 'granted') {
     new Notification('Study Timer', {
@@ -65,12 +63,11 @@ function triggerNotification() {
   }
 }
 
-// 5. BUTTON EVENT LISTENERS
 startBtn.addEventListener('click', startTimer);
 pauseBtn.addEventListener('click', pauseTimer);
 resetBtn.addEventListener('click', resetTimer);
 
-// <--- ADDED: Custom time button listener
+
 setCustomTimeBtn.addEventListener('click', () => {
   const customMinutes = Number(customTimeInput.value);
 
@@ -82,7 +79,7 @@ setCustomTimeBtn.addEventListener('click', () => {
   }
 });
 
-// 6. MODE SWITCHING
+
 modeButtons.forEach((button) => {
   button.addEventListener('click', () => {
     modeButtons.forEach((btn) => btn.classList.remove('active'));
@@ -93,5 +90,5 @@ modeButtons.forEach((button) => {
   });
 });
 
-// 7. INITIALIZE ON PAGE LOAD
+
 updateDisplay();
